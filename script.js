@@ -4,7 +4,7 @@ const SAVED_KEY = "plantpilot_saved_days_v1";
 let plants = loadPlants();
 let weather = null;
 let savedDays = Number(localStorage.getItem(SAVED_KEY) || 0);
-let locationData = { name: "Verona", latitude: 45.4384, longitude: 10.9916 };
+let locationData = { name: "Frankfurt", latitude: 50.1109, longitude: 08.6821 };
 
 function loadPlants() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
