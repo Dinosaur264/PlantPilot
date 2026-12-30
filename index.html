@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101812">
+  <meta name="description" content="PlantPilot — smart plant care powered by local weather forecasts.">
+  <title>PlantPilot — Smart Plant Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="PlantPilot home">
+        <span class="brand-mark">✳</span><span>plant<span class="brand-light">pilot</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="navigation">
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#my-plants"><span>♧</span> My plants <b id="navPlantCount">0</b></a>
+        <a class="nav-link" href="#calendar"><span>▣</span> Care planner</a>
+      </nav>
+      <div class="sidebar-tip">
+        <div class="tip-icon">✦</div>
+        <strong>Grow smarter.</strong>
+        <p>Small steps every day make a healthier garden.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar">PP</div>
+        <div><strong>My garden</strong><small>Personal workspace</small></div>
+        <span class="profile-dots">···</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="live-pill"><i></i> LIVE WEATHER</span>
+          <button class="icon-button" id="refreshWeather" title="Refresh weather" aria-label="Refresh weather">↻</button>
+        </div>
+      </header>
+
+      <section class="welcome-row" id="overview">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL GARDEN ASSISTANT</div>
+          <h1>Good day, <span>plant lover.</span></h1>
+          <p class="subheading">A little care goes a long way. Here's what's happening in your garden.</p>
+        </div>
+        <button class="primary-button" id="addPlantTop">＋ Add a plant</button>
+      </section>
+
+      <section class="weather-card">
+        <div class="weather-main">
+          <div class="weather-location"><span class="location-pin">⌖</span><span id="locationName">Loading location…</span><button id="changeLocation" class="text-button">Change</button></div>
+          <div class="weather-now">
+            <div class="weather-symbol" id="currentIcon">☀</div>
+            <div><div class="temperature" id="currentTemp">--°</div><div class="weather-description" id="currentCondition">Getting current weather…</div></div>
+          </div>
+          <div class="weather-meta">
+            <span>💧 <b id="currentHumidity">--%</b> humidity</span>
+            <span>🌧 <b id="todayRain">-- mm</b> rain today</span>
+            <span>🌬 <b id="currentWind">-- km/h</b> wind</span>
+          </div>
+        </div>
+        <div class="weather-divider"></div>
+        <div class="forecast-block">
+          <div class="forecast-heading"><strong>7-day forecast</strong><span>Local outlook</span></div>
+          <div class="forecast-list" id="forecastList"><div class="loading-line">Loading forecast…</div></div>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div><div class="eyebrow">GARDEN OVERVIEW</div><h2>Your plants at a glance</h2></div>
+        <a href="#my-plants" class="subtle-link">View all plants →</a>
+      </section>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total plants</span><span class="stat-icon green">♧</span></div><strong id="totalPlants">0</strong><small>In your collection</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Need attention</span><span class="stat-icon amber">◷</span></div><strong id="needAttention">0</strong><small>Check their soil today</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Rain expected</span><span class="stat-icon blue">☂</span></div><strong id="rainExpected">-- mm</strong><small>Next 24 hours</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Watering saved</span><span class="stat-icon green">✧</span></div><strong id="savedWater">0 <em>days</em></strong><small>Rain-aware postponements</small></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel plants-panel" id="my-plants">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>My plants <span class="count-badge" id="plantCount">0</span></h2></div><button class="small-add" id="addPlant">＋ Add plant</button></div>
+          <div class="plant-list" id="plantList"></div>
+        </div>
+        <div class="panel recommendations-panel">
+          <div class="panel-heading"><div><div class="eyebrow">WEATHER-AWARE CARE</div><h2>Today's suggestions</h2></div><span class="sparkle">✦</span></div>
+          <div id="recommendations" class="recommendations"></div>
+          <div class="smart-note"><span>✦</span><p><strong>PlantPilot tip</strong><br>Always check the top layer of soil before watering. Weather forecasts are helpful, but your plant's actual conditions matter most.</p></div>
+        </div>
+      </section>
+
+      <section class="panel calendar-panel" id="calendar">
+        <div class="panel-heading"><div><div class="eyebrow">STAY ON TRACK</div><h2>Upcoming care</h2></div><span class="calendar-date" id="todayDate"></span></div>
+        <div class="calendar-list" id="calendarList"></div>
+      </section>
+      <footer>Made for greener days <span>✳</span> PlantPilot · Weather data by Open-Meteo</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="plantModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <div class="eyebrow">GROW YOUR COLLECTION</div><h2 id="modalTitle">Add a plant</h2>
+      <form id="plantForm">
+        <input type="hidden" id="plantId">
+        <label>Plant name<input id="plantName" required maxlength="45" placeholder="e.g. Balcony basil"></label>
+        <div class="form-row">
+          <label>Plant type<select id="plantType"><option>Herb</option><option>Vegetable</option><option>Houseplant</option><option>Flower</option><option>Succulent</option><option>Other</option></select></label>
+          <label>Water every (days)<input id="plantInterval" type="number" min="1" max="30" value="3" required></label>
+        </div>
+        <label>Last watered<input id="lastWatered" type="date" required></label>
+        <label>Where does it grow?<select id="plantPlace"><option>Outdoor</option><option>Indoor</option><option>Greenhouse</option></select></label>
+        <div class="form-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button">Save plant</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
