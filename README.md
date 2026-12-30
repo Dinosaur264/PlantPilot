@@ -9,7 +9,6 @@ PlantPilot is a smart plant care planner that combines local weather forecasts w
 - Set plant type, location, watering interval, and last-watered date
 - Weather-aware watering suggestions
 - Upcoming care schedule
-- Responsive dark dashboard
 - Plant data saved locally in the browser
 
 ## Run locally
